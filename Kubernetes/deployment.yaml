@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: anasouadid-validation
+  namespace: calculatrice
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: calculatrice
+  template:
+    metadata:
+      labels:
+        app: calculatrice
+        app-of: anasouadid
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:latest
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "100m"
+              memory: "128Mi"
+          env:
+            - name: OWNER_NAME
+              valueFrom:
+                configMapKeyRef:
+                  name: anasouadid-cm
+                  key: OWNER_NAME

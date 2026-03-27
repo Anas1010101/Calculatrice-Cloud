@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: anasouadid-cm
+  namespace: calculatrice
+data:
+  OWNER_NAME: "anasouadid"
